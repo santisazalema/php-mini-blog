@@ -12,15 +12,25 @@ $id = $_GET["id"] ?? null;
 <html>
 <head>
     <title>View Post</title>
-    <link rel="stylesheet" href="style.css"> </head>
+    <link rel="stylesheet" href="style.css">
+</head>
 <body>
-    <div class="container"> <?php if ($id !== null && isset($posts[$id])): ?>
+    <div class="container">
+        <?php if ($id !== null && isset($posts[$id])): ?>
             <h1><?= htmlspecialchars($posts[$id]['title']) ?></h1>
             <p><?= nl2br(htmlspecialchars($posts[$id]['content'])) ?></p>
+            <br>
+            <a href="index.php">⬅ Go Back</a> | 
+            <a href="delete.php?id=<?= $id ?>" 
+               onclick="return confirm('¿Seguro que deseas eliminar este post?');" 
+               style="color: #dc3545; text-decoration: none; font-weight: bold;">
+               🗑️ Delete Post
+            </a>
         <?php else: ?>
             <p>Post not found.</p>
+            <br>
+            <a href="index.php">⬅ Go Back</a>
         <?php endif; ?>
-        <br>
-        <a href="index.php">⬅ Go Back</a>
-    </div> </body>
+    </div>
+</body>
 </html>
