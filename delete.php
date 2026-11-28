@@ -1,15 +1,17 @@
 <?php
-$id = $_GET["id"] ?? null;
+$id =$_GET["id"] ?? null;
 $dataFile = "posts.json";
 
 if ($id !== null && file_exists($dataFile)) {
-    $posts = json_decode(file_get_contents($dataFile), true) ?? [];
+    $posts = json_decode(file_get_contents($dataFile), true);
 
-    if (isset($posts[$id])) {
+    if (is_array($posts) && isset($posts[$id])) {
         unset($posts[$id]);
-        // Reindexar el array para evitar huecos en los indices del JSON
-        $posts = array_values($posts);
-        file_put_contents($dataFile, json_encode($posts, JSON_PRETTY_PRINT), LOCK_EX);
+        file_put_contents(
+            $dataFile,
+            json_encode($posts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            LOCK_EX
+        );
     }
 }
 

@@ -22,7 +22,7 @@ $id = $_GET["id"] ?? null;
             <br>
             <a href="index.php">⬅ Go Back</a> | 
             <a href="delete.php?id=<?= $id ?>" 
-               onclick="return confirm('¿Seguro que deseas eliminar este post?');" 
+               onclick="return confirm('Are you sure you want to delete this post?');" 
                style="color: #dc3545; text-decoration: none; font-weight: bold;">
                🗑️ Delete Post
             </a>

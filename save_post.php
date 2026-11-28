@@ -1,30 +1,35 @@
 <?php
-// Check if the request method is POST (i.e., the form was submitted)
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $title = $_POST["title"];
-    $content = $_POST["content"];
+    $title = trim($_POST["title"] ?? "");
+    $content = trim($_POST["content"] ?? "");
 
+    if ($title === "" or $content === "") {
+        header("Location: new_post.php");
+        exit;
+    }
+
+    $dataFile = "posts.json";
     $posts = [];
-    if (file_exists("posts.json")) {
-        // Loads existing posts
-        $posts = json_decode(file_get_contents("posts.json"), true);
-        // If decoding fails or is empty, initialize as an array
-        if (!is_array($posts)) {
-            $posts = [];
+
+    if (file_exists($dataFile)) {
+        $decoded = json_decode(file_get_contents($dataFile), true);
+        if (is_array($decoded)) {
+            $posts =$decoded;
         }
     }
 
-    // The ID is generated using the current timestamp to ensure uniqueness
-    $new_id = time(); 
-    
-    // Adds the new post
-    $posts[$new_id] = ["title" => $title, "content" => $content]; 
-    
-    // Saves the complete array back to the JSON file
-    file_put_contents("posts.json", json_encode($posts, JSON_PRETTY_PRINT));
+    $newId = uniqid("post_", true);
+    $posts[$newId] = [
+        "title" => $title,
+        "content" => $content
+    ];
 
-    // Redirects to the homepage
+    file_put_contents(
+        $dataFile,
+        json_encode($posts, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+        LOCK_EX
+    );
+
     header("Location: index.php");
     exit;
 }
-?>
